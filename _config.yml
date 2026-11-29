@@ -1,0 +1,40 @@
+# Site settings — GitHub Pages builds this site with Jekyll automatically.
+# Existing pages (index.html, research/, publications/, CV/) are plain HTML;
+# Jekyll copies them through untouched unless they start with front matter.
+title: Rahim Hossain
+author: Rahim Hossain
+description: >-
+  Rahim Hossain, Computer Science PhD candidate at Binghamton University (SUNY),
+  working on multimodal retrieval, vision-language models, and robust, efficient ML.
+url: "https://ramsrahim.github.io"
+baseurl: ""
+
+# Blog posts live in _posts/ as YYYY-MM-DD-slug.md
+permalink: /blog/:year/:month/:title/
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  footnote_backlink: "&#8617;&#xfe0e;"
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - .DS_Store
+  - Gemfile
+  - Gemfile.lock
+  - vendor

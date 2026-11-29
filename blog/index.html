@@ -1,0 +1,86 @@
+---
+layout: default
+title: Blog
+description: Notes on multimodal retrieval, vision-language models, robust ML, and life as a PhD student.
+---
+<div class="container pt-4" style="max-width:1000px;">
+    <header class="blog-hero">
+        <h1>Blog</h1>
+        <p class="blog-intro">{{ page.description }}</p>
+        <a class="blog-rss" href="/blog/feed.xml"><i class="bi bi-rss"></i> RSS</a>
+    </header>
+
+    {% assign all_tags = site.tags | sort %}
+    {% if all_tags.size > 0 %}
+    <div class="tag-filter" role="toolbar" aria-label="Filter posts by tag">
+        <button type="button" class="tag-chip is-active" data-tag="">All</button>
+        {% for tag in all_tags %}
+        <button type="button" class="tag-chip" data-tag="{{ tag[0] | slugify }}">{{ tag[0] }} <span class="tag-count">{{ tag[1].size }}</span></button>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if site.posts.size > 0 %}
+    <ol class="post-list">
+        {% for post in site.posts %}
+        {%- assign words = post.content | number_of_words -%}
+        {%- assign minutes = words | divided_by: 220 | plus: 1 -%}
+        {%- capture tag_slugs -%}{% for t in post.tags %}{{ t | slugify }} {% endfor %}{%- endcapture -%}
+        <li class="post-card" data-tags="{{ tag_slugs | strip }}">
+            <a class="post-card-link" href="{{ post.url }}">
+                {% if post.image %}
+                <div class="post-card-thumb"><img src="{{ post.image }}" alt="" loading="lazy"></div>
+                {% endif %}
+                <div class="post-card-body">
+                    <div class="post-card-meta">
+                        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+                        <span class="dot">&middot;</span>
+                        <span>{{ minutes }} min read</span>
+                    </div>
+                    <h2 class="post-card-title">{{ post.title }}</h2>
+                    <p class="post-card-excerpt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 200 }}</p>
+                    {% if post.tags.size > 0 %}
+                    <div class="post-card-tags">
+                        {% for t in post.tags %}<span class="tag-chip tag-chip-sm">{{ t }}</span>{% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </a>
+        </li>
+        {% endfor %}
+    </ol>
+    {% else %}
+    <div class="blog-empty">
+        <i class="bi bi-journal-text"></i>
+        <p>First posts are on the way. Check back soon.</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+(function () {
+    var chips = document.querySelectorAll('.tag-filter .tag-chip');
+    var cards = document.querySelectorAll('.post-card');
+    if (!chips.length) return;
+
+    function apply(tag) {
+        var known = Array.prototype.some.call(chips, function (c) { return c.dataset.tag === tag; });
+        if (!known) tag = '';
+        chips.forEach(function (c) { c.classList.toggle('is-active', c.dataset.tag === tag); });
+        cards.forEach(function (card) {
+            var tags = (card.dataset.tags || '').split(' ');
+            card.hidden = tag !== '' && tags.indexOf(tag) === -1;
+        });
+    }
+
+    chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+            var tag = c.dataset.tag;
+            history.replaceState(null, '', tag ? '#' + tag : location.pathname);
+            apply(tag);
+        });
+    });
+
+    apply(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>

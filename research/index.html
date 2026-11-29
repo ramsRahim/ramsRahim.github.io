@@ -15,6 +15,10 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.0/font/bootstrap-icons.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
         <meta name="color-scheme" content="light dark">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+        <link rel="alternate" type="application/atom+xml" title="Rahim Hossain — Blog" href="/blog/feed.xml">
         <link rel="stylesheet" href="/assets/styles/site.css">
     </head>
     <body class="d-flex flex-column h-100">
@@ -51,6 +55,12 @@
                             <i class="bi-stack"></i>
                             Publications
                         </a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link mx-2" href="/blog/">
+                              <i class="bi bi-pencil-square"></i>
+                              Blog
+                          </a>
                       </li>
                       <!-- <li class="nav-item">
                         <a class="nav-link mx-2" href="/teaching/">
@@ -92,7 +102,7 @@
                     developed LoCaR, a training-free framework for localized retrieval with frozen backbones, and built LOCFG, a leakage-controlled benchmark for small-referent retrieval.</p>
 
                 <p>My broader work covers reliability under distribution shift: post-hoc out-of-distribution detection with LSF, efficient test-time adaptation (<i>Sensors</i>),
-                    and robust edge AI for insect pest monitoring over LoRa networks (ICDCN 2027). I have also worked on security in source-free domain adaptation (ICCV 2023)
+                    and robust edge AI for insect pest monitoring over LoRa networks (ICDCN 2027, 18% acceptance rate). I have also worked on security in source-free domain adaptation (ICCV 2023)
                     and unsupervised learning (IJCNN 2021), and previously built long-context summarization models as a Research Scientist at Cobalt Speech &amp; Language.</p>
 
                 <hr>
@@ -165,7 +175,7 @@
                             Field-deployed pest monitors face two coupled problems: lightweight classifiers lose accuracy under rain, fog, glare, and low light, and LoRaWAN links become unreliable in dense vegetation.
                             WASP addresses both. RPCCL (Randomized Progressive Curriculum Contrastive Learning) trains lightweight models through a three-stage curriculum that increases corruption severity and diversity, with random sampling within each stage, at no extra inference cost.
                             LA-ADR (Location-Aware Adaptive Data Rate) uses line-of-sight, vegetation density, and clustering to assign LoRa data rates.
-                            Across benchmark corruptions, ns-3 simulations, and a 10-node forest deployment, WASP improves both classification robustness and packet reception. Accepted at ICDCN 2027.
+                            Across benchmark corruptions, ns-3 simulations, and a 10-node forest deployment, WASP improves both classification robustness and packet reception. Accepted at ICDCN 2027 (regular paper). <span class="venue-badge"><i class="bi bi-award"></i> 18% acceptance rate</span>
                         </div>
                     </div>
                 </article>

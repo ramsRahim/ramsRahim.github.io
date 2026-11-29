@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html class="h-100" lang="en">
+    <head>
+{% include head.html %}
+    </head>
+    <body class="d-flex flex-column h-100">
+{% include nav.html %}
+
+        <main class="flex-shrink-1 mb-5">
+            {{ content }}
+        </main>
+
+        <footer class="footer mt-auto py-3 bg-light border border-top" id="footer">
+            <script>
+                $(function() {
+                    $("#footer").load("/assets/html/footer.html");
+                });
+            </script>
+        </footer>
+    </body>
+</html>
