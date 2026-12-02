@@ -14,32 +14,77 @@
         </div>
         <script>
         (function () {
-            var themes = ['moonlight', 'starlight', 'twilight', 'sunlight'];
-            var icons = { moonlight: '🌙', starlight: '✨', twilight: '🌆', sunlight: '☀️' };
+            var themes = [
+                ['moonlight', '🌙', 'moonlight'],
+                ['starlight', '✨', 'starlight'],
+                ['twilight', '🌆', 'twilight'],
+                ['sunlight', '☀️', 'sunlight'],
+                ['galaxy', '🪐', 'galaxy'],
+                ['neural', '🧠', 'neural net']
+            ];
+            var names = themes.map(function (t) { return t[0]; });
             var root = document.documentElement;
             var btn = document.querySelector('.theme-toggle');
             var icon = btn.querySelector('.theme-icon');
+            var menu = document.getElementById('theme-menu');
+
+            themes.forEach(function (t) {
+                var li = document.createElement('li');
+                li.setAttribute('role', 'none');
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('role', 'menuitemradio');
+                b.dataset.value = t[0];
+                b.innerHTML = '<span aria-hidden="true">' + t[1] + '</span>' + t[2];
+                li.appendChild(b);
+                menu.appendChild(li);
+            });
+            var items = Array.prototype.slice.call(menu.querySelectorAll('button'));
 
             function giscusTheme(t) { return t === 'sunlight' ? 'light' : 'transparent_dark'; }
 
             function apply(t, save) {
                 root.setAttribute('data-theme', t);
-                icon.textContent = icons[t];
-                btn.setAttribute('aria-label', 'change theme (current: ' + t + ')');
+                icon.textContent = themes[names.indexOf(t)][1];
+                btn.setAttribute('aria-label', 'choose theme (current: ' + t + ')');
+                items.forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.value === t)); });
                 if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
                 var frame = document.querySelector('iframe.giscus-frame');
                 if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(t) } } }, 'https://giscus.app');
             }
 
+            function open() {
+                menu.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                (menu.querySelector('[aria-checked="true"]') || items[0]).focus();
+            }
+            function close(refocus) {
+                if (menu.hidden) return;
+                menu.hidden = true;
+                btn.setAttribute('aria-expanded', 'false');
+                if (refocus) btn.focus();
+            }
+
             var current = root.getAttribute('data-theme');
-            if (themes.indexOf(current) === -1) current = 'moonlight';
+            if (names.indexOf(current) === -1) current = 'moonlight';
             apply(current, false);
 
-            btn.addEventListener('click', function () {
-                var next = themes[(themes.indexOf(root.getAttribute('data-theme')) + 1) % themes.length];
-                icon.classList.remove('spin'); void icon.offsetWidth; icon.classList.add('spin');
-                apply(next, true);
+            btn.addEventListener('click', function () { menu.hidden ? open() : close(false); });
+            items.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    icon.classList.remove('spin'); void icon.offsetWidth; icon.classList.add('spin');
+                    apply(b.dataset.value, true);
+                    close(true);
+                });
             });
+            menu.addEventListener('keydown', function (e) {
+                var i = items.indexOf(document.activeElement);
+                if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+                else if (e.key === 'Tab') { close(false); }
+            });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
+            document.addEventListener('click', function (e) { if (!e.target.closest('.theme-picker')) close(false); });
         })();
         </script>
     </body>
