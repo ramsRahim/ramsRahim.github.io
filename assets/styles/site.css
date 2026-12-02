@@ -643,6 +643,18 @@ main .post-content h2::after { display: none; }
 .highlight .gd { color: #cf222e; }
 .highlight .gi { color: var(--code-string); }
 
+/* Comments (giscus) */
+.post-comments {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+main .post-comments-title { font-size: 1.35rem; margin: 0 0 0.35rem; padding: 0; border: 0; }
+main .post-comments-title::after { display: none; }
+.post-comments-note { color: var(--text-muted) !important; font-size: 0.95rem; margin-bottom: 1.25rem; }
+.post-comments .giscus { min-height: 120px; }
+.post-comments + .post-nav { margin-top: 2.5rem; }
+
 /* Prev / next */
 .post-nav {
     display: grid;

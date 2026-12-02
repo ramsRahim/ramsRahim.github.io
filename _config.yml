@@ -25,6 +25,14 @@ plugins:
 feed:
   path: blog/feed.xml
 
+# Blog comments via giscus (GitHub Discussions). The comment box stays hidden
+# until repo_id and category_id are filled in — get them from https://giscus.app
+comments:
+  repo: ramsRahim/ramsRahim.github.io
+  repo_id: "R_kgDOLBNmYg"
+  category: Announcements
+  category_id: "DIC_kwDOLBNmYs4DMcV2"
+
 defaults:
   - scope:
       path: ""
