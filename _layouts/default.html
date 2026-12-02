@@ -1,21 +1,46 @@
 <!DOCTYPE html>
-<html class="h-100" lang="en">
+<html lang="en" data-theme="moonlight">
     <head>
 {% include head.html %}
     </head>
-    <body class="d-flex flex-column h-100">
+    <body>
+{% include sky.html %}
+        <div class="page">
 {% include nav.html %}
+            <main class="page-main">
+                {{ content }}
+            </main>
+{% include footer.html %}
+        </div>
+        <script>
+        (function () {
+            var themes = ['moonlight', 'starlight', 'twilight', 'sunlight'];
+            var icons = { moonlight: '🌙', starlight: '✨', twilight: '🌆', sunlight: '☀️' };
+            var root = document.documentElement;
+            var btn = document.querySelector('.theme-toggle');
+            var icon = btn.querySelector('.theme-icon');
 
-        <main class="flex-shrink-1 mb-5">
-            {{ content }}
-        </main>
+            function giscusTheme(t) { return t === 'sunlight' ? 'light' : 'transparent_dark'; }
 
-        <footer class="footer mt-auto py-3 bg-light border border-top" id="footer">
-            <script>
-                $(function() {
-                    $("#footer").load("/assets/html/footer.html");
-                });
-            </script>
-        </footer>
+            function apply(t, save) {
+                root.setAttribute('data-theme', t);
+                icon.textContent = icons[t];
+                btn.setAttribute('aria-label', 'change theme (current: ' + t + ')');
+                if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
+                var frame = document.querySelector('iframe.giscus-frame');
+                if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(t) } } }, 'https://giscus.app');
+            }
+
+            var current = root.getAttribute('data-theme');
+            if (themes.indexOf(current) === -1) current = 'moonlight';
+            apply(current, false);
+
+            btn.addEventListener('click', function () {
+                var next = themes[(themes.indexOf(root.getAttribute('data-theme')) + 1) % themes.length];
+                icon.classList.remove('spin'); void icon.offsetWidth; icon.classList.add('spin');
+                apply(next, true);
+            });
+        })();
+        </script>
     </body>
 </html>

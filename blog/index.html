@@ -1,61 +1,46 @@
 ---
 layout: default
 title: Blog
-description: Notes on multimodal retrieval, vision-language models, robust ML, and life as a PhD student.
+description: notes on multimodal retrieval, vision-language models, ml systems, and life as a phd student.
 ---
-<div class="container pt-4" style="max-width:1000px;">
-    <header class="blog-hero">
-        <h1>Blog</h1>
-        <p class="blog-intro">{{ page.description }}</p>
-        <a class="blog-rss" href="/blog/feed.xml"><i class="bi bi-rss"></i> RSS</a>
-    </header>
+<header class="page-header">
+    <h1><span class="spark" aria-hidden="true">✦</span> writing</h1>
+    <div class="rule"></div>
+    <p class="page-intro">{{ page.description }} <a href="/blog/feed.xml">rss</a></p>
+</header>
 
-    {% assign all_tags = site.tags | sort %}
-    {% if all_tags.size > 0 %}
-    <div class="tag-filter" role="toolbar" aria-label="Filter posts by tag">
-        <button type="button" class="tag-chip is-active" data-tag="">All</button>
-        {% for tag in all_tags %}
-        <button type="button" class="tag-chip" data-tag="{{ tag[0] | slugify }}">{{ tag[0] }} <span class="tag-count">{{ tag[1].size }}</span></button>
-        {% endfor %}
-    </div>
-    {% endif %}
-
-    {% if site.posts.size > 0 %}
-    <ol class="post-list">
-        {% for post in site.posts %}
-        {%- assign words = post.content | number_of_words -%}
-        {%- assign minutes = words | divided_by: 220 | plus: 1 -%}
-        {%- capture tag_slugs -%}{% for t in post.tags %}{{ t | slugify }} {% endfor %}{%- endcapture -%}
-        <li class="post-card" data-tags="{{ tag_slugs | strip }}">
-            <a class="post-card-link" href="{{ post.url }}">
-                {% if post.image %}
-                <div class="post-card-thumb"><img src="{{ post.image }}" alt="" loading="lazy"></div>
-                {% endif %}
-                <div class="post-card-body">
-                    <div class="post-card-meta">
-                        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-                        <span class="dot">&middot;</span>
-                        <span>{{ minutes }} min read</span>
-                    </div>
-                    <h2 class="post-card-title">{{ post.title }}</h2>
-                    <p class="post-card-excerpt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 200 }}</p>
-                    {% if post.tags.size > 0 %}
-                    <div class="post-card-tags">
-                        {% for t in post.tags %}<span class="tag-chip tag-chip-sm">{{ t }}</span>{% endfor %}
-                    </div>
-                    {% endif %}
-                </div>
-            </a>
-        </li>
-        {% endfor %}
-    </ol>
-    {% else %}
-    <div class="blog-empty">
-        <i class="bi bi-journal-text"></i>
-        <p>First posts are on the way. Check back soon.</p>
-    </div>
-    {% endif %}
+{% assign all_tags = site.tags | sort %}
+{% if all_tags.size > 1 %}
+<div class="tag-filter" role="toolbar" aria-label="Filter posts by tag">
+    <button type="button" class="tag-chip is-active" data-tag="">all</button>
+    {% for tag in all_tags %}
+    <button type="button" class="tag-chip" data-tag="{{ tag[0] | slugify }}">{{ tag[0] }} <span class="tag-count">{{ tag[1].size }}</span></button>
+    {% endfor %}
 </div>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<ol class="post-list">
+    {% for post in site.posts %}
+    {%- assign words = post.content | number_of_words -%}
+    {%- assign minutes = words | divided_by: 220 | plus: 1 -%}
+    {%- capture tag_slugs -%}{% for t in post.tags %}{{ t | slugify }} {% endfor %}{%- endcapture -%}
+    <li class="post-card" data-tags="{{ tag_slugs | strip }}">
+        <a href="{{ post.url }}">
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 200 }}</p>
+            <div class="post-card-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" | downcase }}</time>
+                <span>{{ minutes }} min read</span>
+                <span class="read-more">read article &rarr;</span>
+            </div>
+        </a>
+    </li>
+    {% endfor %}
+</ol>
+{% else %}
+<p class="page-intro">first posts are on the way.</p>
+{% endif %}
 
 <script>
 (function () {

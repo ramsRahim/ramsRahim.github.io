@@ -1,276 +1,96 @@
-<!DOCTYPE html>
-<html class="h-100">
-    <head>
-        <meta charset="utf-8">
-        <title>Research | Rahim Hossain</title>
-        <link rel="icon" type="image/icon" href="../assets/img_misc/logo.png">
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-        <link rel="stylesheet" href="/assets/styles/font-awesome-4.7.0/css/font-awesome.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.0/font/bootstrap-icons.css">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
-        <meta name="color-scheme" content="light dark">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
-        <link rel="alternate" type="application/atom+xml" title="Rahim Hossain — Blog" href="/blog/feed.xml">
-        <link rel="stylesheet" href="/assets/styles/site.css">
-    </head>
-    <body class="d-flex flex-column h-100">
+---
+layout: default
+title: Research
+description: Research by Rahim Hossain on multimodal retrieval, vision-language models, OOD detection, test-time adaptation, and edge AI.
+---
+<header class="page-header">
+    <h1><span class="spark" aria-hidden="true">✦</span> research</h1>
+    <div class="rule"></div>
+</header>
 
-        <header>
-            <nav class="navbar navbar-expand-lg navbar-light bg-light border border-bottom">
-                <div class="container" style="max-width:1000px;">
-                  <a class="navbar-brand link-dark" href="/">Rahim Hossain</a>
-                  <button class="navbar-toggler toggler-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                  </button>
-                  <div class="collapse navbar-collapse align-left" id="navbarSupportedContent">
-                    <ul class="navbar-nav ms-auto">
-                      <li class="nav-item">
-                        <a class="nav-link mx-2" href="/">
-                            <i class="bi bi-house"></i>
-                            Home
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a class="nav-link mx-2 active" aria-current="page" href="/research/">
-                            <i class="bi-speedometer"></i>
-                            Research
-                        </a>
-                      </li>
-                      <!-- <li class="nav-item">
-                        <a class="nav-link mx-2" href="/students/">
-                            <i class="bi-person-square"></i>
-                            Students
-                        </a>
-                      </li> -->
-                      <li class="nav-item">
-                        <a class="nav-link mx-2" href="/publications/">
-                            <i class="bi-stack"></i>
-                            Publications
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                          <a class="nav-link mx-2" href="/blog/">
-                              <i class="bi bi-pencil-square"></i>
-                              Blog
-                          </a>
-                      </li>
-                      <!-- <li class="nav-item">
-                        <a class="nav-link mx-2" href="/teaching/">
-                            <i class="fa fa-mortar-board" aria-hidden="true"></i>
-                            Teaching
-                        </a>
-                      </li> -->
-                      <li class="nav-item">
-                        <a class="nav-link mx-2" href="/CV/">
-                            <i class="bi bi-file-earmark" aria-hidden="true"></i>
-                            CV
-                        </a>
-                      </li>
-                      <!-- <li class="nav-item">
-                        <a class="nav-link mx-2" href="/service/">
-                            <i class="bi-upc-scan"></i>
-                            Service
-                        </a>
-                      </li> -->
-                      <li class="nav-item">
-                        <a class="nav-link mx-2" href="mailto:rhossain@binghamton.edu">
-                            <i class="fa fa-envelope" aria-hidden="true"></i>
-                            Contact
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-            </nav>
-        </header>
+<div class="prose">
+    <p>I am an applied machine learning researcher and Computer Science PhD candidate at Binghamton University (SUNY), working in the RT Lab under Prof. Kyoung-Don Kang. My research focuses on multimodal retrieval and vision-language models, with an emphasis on making frozen models more accurate, robust, and efficient without costly retraining. As an Applied Research Intern on eBay's Ads team, I fine-tuned BLIP with visual-grounding late interaction for fashion product retrieval, developed LoCaR, a training-free framework for localized retrieval with frozen backbones, and built LOCFG, a leakage-controlled benchmark for small-referent retrieval.</p>
+    <p>My broader work covers reliability under distribution shift: post-hoc out-of-distribution detection with LSF, efficient test-time adaptation (<i>Sensors</i>), and robust edge AI for insect pest monitoring over LoRa networks (ICDCN 2027, 18% acceptance rate). I have also worked on security in source-free domain adaptation (ICCV 2023) and unsupervised learning (IJCNN 2021), and previously built long-context summarization models as a Research Scientist at Cobalt Speech &amp; Language.</p>
+</div>
 
-        <main class="flex-shrink-1 mb-5">
-            <div class="container pt-4" style="max-width:1000px;">
-                <h1>Research</h1>
-                <p>I am an applied machine learning researcher and Computer Science PhD candidate at Binghamton University (SUNY),
-                    working in the RT Lab under Prof. Kyoung-Don Kang. My research focuses on multimodal retrieval and vision-language models,
-                    with an emphasis on making frozen models more accurate, robust, and efficient without costly retraining.
-                    As an Applied Research Intern on eBay's Ads team, I fine-tuned BLIP with visual-grounding late interaction for fashion product retrieval,
-                    developed LoCaR, a training-free framework for localized retrieval with frozen backbones, and built LOCFG, a leakage-controlled benchmark for small-referent retrieval.</p>
+<div class="projects">
+<article class="project" id="locar">
+    <h2>LoCaR: Localized Canvas Retrieval with Frozen Vision-Language Models</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/locar.png" alt="LoCaR region-canvas retrieval pipeline" loading="lazy"></figure>
+        <p>Whole-image embeddings can miss the small objects and local attributes that localized text queries describe. LoCaR is a training-free framework that turns each SAM2 proposal into a region canvas (a crop with a blurred background), encodes it independently with a frozen vision-language model, and fuses the best region match with whole-image similarity. Across CLIP, SigLIP2, and Qwen3-VL-Embedding, it outperforms TextRegion on RefCOCOg. We also introduce LOCFG, a small-referent retrieval benchmark derived from Visual Genome. This work was carried out during my Applied Research internship at eBay.</p>
+    </div>
+</article>
 
-                <p>My broader work covers reliability under distribution shift: post-hoc out-of-distribution detection with LSF, efficient test-time adaptation (<i>Sensors</i>),
-                    and robust edge AI for insect pest monitoring over LoRa networks (ICDCN 2027, 18% acceptance rate). I have also worked on security in source-free domain adaptation (ICCV 2023)
-                    and unsupervised learning (IJCNN 2021), and previously built long-context summarization models as a Research Scientist at Cobalt Speech &amp; Language.</p>
+<article class="project" id="lsf">
+    <h2>LSF: Layer Selection and Fusion for Post-Hoc OOD Detection</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/lsf.png" alt="LSF layer selection and fusion framework" loading="lazy"></figure>
+        <p>Distance-based OOD detectors usually rely only on the penultimate layer, which may suppress lower-level variation that helps reveal distribution shifts. LSF picks the intermediate layer with the largest entropy-density drop and concatenates it with the penultimate representation, then scores inputs with a shrinkage-regularized Mahalanobis distance. It needs no OOD data or fine-tuning, handles unequal layer widths, and improves near-OOD, far-OOD, and covariate-shift detection across ViT, Swin, and ConvNeXt backbones.</p>
+    </div>
+</article>
 
-                <hr>
+<article class="project" id="tda-l">
+    <h2>Efficient Test Time Adaptation</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/tda-l(v4).drawio.png" alt="TDA-L architecture diagram" loading="lazy"></figure>
+        <p>Adapting vision–language models to test-time distribution shifts, such as lighting or weather changes, usually relies on backpropagation, which is too slow for real-time sensing. Building on the training-free, cache-based TDA adapter, TDA-L applies pre-learned Low-Rank Adaptation (LoRA) matrices to query and cached features to shrink their size at inference. Across seven benchmarks, TDA-L maintains accuracy while lowering latency and memory use and increasing throughput. Published in <i>Sensors</i>.</p>
+    </div>
+</article>
 
-                <article class="project">
-                    <h3>LoCaR: Localized Canvas Retrieval with Frozen Vision-Language Models</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/locar.png" alt="LoCaR region-canvas retrieval pipeline" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            Whole-image embeddings can miss the small objects and local attributes that localized text queries describe.
-                            LoCaR is a training-free framework that turns each SAM2 proposal into a region canvas (a crop with a blurred background), encodes it independently with a frozen vision-language model, and fuses the best region match with whole-image similarity.
-                            Across CLIP, SigLIP2, and Qwen3-VL-Embedding, it outperforms TextRegion on RefCOCOg. We also introduce LOCFG, a small-referent retrieval benchmark derived from Visual Genome.
-                            This work was carried out during my Applied Research internship at eBay.
-                        </div>
-                    </div>
-                </article>
+<article class="project" id="slf">
+    <h2>A DNN for Detecting Spotted Lanternflies Using Energy Efficient WAN</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/SLF.png" alt="Spotted Lanternfly detection system" loading="lazy"></figure>
+        <p>For my Master's thesis, I built an energy-efficient system for detecting Spotted Lanternflies (SLF), an invasive pest that is hard to monitor in remote spots such as tree branches. A quantized MobileNetV3 model trained on a dedicated SLF dataset runs on a Raspberry Pi with a LoRa module, achieving high accuracy and low latency on the device. Compared with WiFi and Bluetooth, the LoRa-based system covers a larger area while using significantly less power.</p>
+    </div>
+</article>
 
-                <article class="project">
-                    <h3>LSF: Layer Selection and Fusion for Post-Hoc OOD Detection</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/lsf.png" alt="LSF layer selection and fusion framework" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            Distance-based OOD detectors usually rely only on the penultimate layer, which may suppress lower-level variation that helps reveal distribution shifts.
-                            LSF picks the intermediate layer with the largest entropy-density drop and concatenates it with the penultimate representation, then scores inputs with a shrinkage-regularized Mahalanobis distance.
-                            It needs no OOD data or fine-tuning, handles unequal layer widths, and improves near-OOD, far-OOD, and covariate-shift detection across ViT, Swin, and ConvNeXt backbones.
-                        </div>
-                    </div>
-                </article>
+<article class="project" id="wasp">
+    <h2>WASP: Edge-AI Insect Pest Monitoring in Challenging Environments</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/wasp_rpccl.png" alt="RPCCL three-stage curriculum overview" loading="lazy"></figure>
+        <p>Field-deployed pest monitors face two coupled problems: lightweight classifiers lose accuracy under rain, fog, glare, and low light, and LoRaWAN links become unreliable in dense vegetation. WASP addresses both. RPCCL (Randomized Progressive Curriculum Contrastive Learning) trains lightweight models through a three-stage curriculum that increases corruption severity and diversity, with random sampling within each stage, at no extra inference cost. LA-ADR (Location-Aware Adaptive Data Rate) uses line-of-sight, vegetation density, and clustering to assign LoRa data rates. Across benchmark corruptions, ns-3 simulations, and a 10-node forest deployment, WASP improves both classification robustness and packet reception. Accepted at ICDCN 2027 (regular paper). <span class="badge">18% acceptance</span></p>
+    </div>
+</article>
 
-               
-                <article class="project">
-                    <h3>Efficient Test Time Adaptation</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/tda-l(v4).drawio.png" alt="TDA-L architecture diagram" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            Adapting vision–language models to test-time distribution shifts, such as lighting or weather changes, usually relies on backpropagation, which is too slow for real-time sensing.
-                            Building on the training-free, cache-based TDA adapter, TDA-L applies pre-learned Low-Rank Adaptation (LoRA) matrices to query and cached features to shrink their size at inference.
-                            Across seven benchmarks, TDA-L maintains accuracy while lowering latency and memory use and increasing throughput. Published in <i>Sensors</i>.
-                        </div>
-                    </div>
-                </article>
+<article class="project" id="optical-flow">
+    <h2>Adaptive Real Time Object Detection using advance optical flow algorithm</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/traffic.jpg" alt="Traffic scene used for real-time object detection" loading="lazy"></figure>
+        <p>We are developing a real-time object detection system that can adapt to changes in the environment. We are using optical flow to detect changes in the environment, and then using this information to adapt the object detection model to the new environment.</p>
+    </div>
+</article>
 
-                <article class="project">
-                    <h3>A DNN for Detecting Spotted Lanternflies Using Energy Efficient WAN</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/SLF.png" alt="Spotted Lanternfly detection system" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            For my Master's thesis, I built an energy-efficient system for detecting Spotted Lanternflies (SLF), an invasive pest that is hard to monitor in remote spots such as tree branches.
-                            A quantized MobileNetV3 model trained on a dedicated SLF dataset runs on a Raspberry Pi with a LoRa module, achieving high accuracy and low latency on the device.
-                            Compared with WiFi and Bluetooth, the LoRa-based system covers a larger area while using significantly less power.
-                        </div>
-                    </div>
-                </article>
+<article class="project" id="linear-nn">
+    <h2>Investigating Linear Neural Network’s Vulnerability</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/neural_networks_comparison.png" alt="Comparison of neural network architectures" loading="lazy"></figure>
+        <p>In this research, the primary objective is to investigate the effect of elimination of non linear activation in the DNN in terms of robustness. We have shown that the linear neural network is vulnerable to adversarial attacks.</p>
+    </div>
+</article>
 
-                <article class="project">
-                    <h3>WASP: Edge-AI Insect Pest Monitoring in Challenging Environments</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/wasp_rpccl.png" alt="RPCCL three-stage curriculum overview" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            Field-deployed pest monitors face two coupled problems: lightweight classifiers lose accuracy under rain, fog, glare, and low light, and LoRaWAN links become unreliable in dense vegetation.
-                            WASP addresses both. RPCCL (Randomized Progressive Curriculum Contrastive Learning) trains lightweight models through a three-stage curriculum that increases corruption severity and diversity, with random sampling within each stage, at no extra inference cost.
-                            LA-ADR (Location-Aware Adaptive Data Rate) uses line-of-sight, vegetation density, and clustering to assign LoRa data rates.
-                            Across benchmark corruptions, ns-3 simulations, and a 10-node forest deployment, WASP improves both classification robustness and packet reception. Accepted at ICDCN 2027 (regular paper). <span class="venue-badge"><i class="bi bi-award"></i> 18% acceptance rate</span>
-                        </div>
-                    </div>
-                </article>
-                
+<article class="project" id="ssda">
+    <h2>Security Threat in Source Free Domain Adaptation</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/triggerless-backdoor-1.webp" alt="Triggerless backdoor attack illustration" loading="lazy"></figure>
+        <p>We investigated the effect of a source adversary which may inject a hidden malicious behavior (Backdoor/Trojan) during source training and potentially transfer it to the target domain even after benign training by the victim (target do-main owner). We also built a defense method for the attack as well.</p>
+    </div>
+</article>
 
-                <article class="project">
-                    <h3>A DNN for Detecting Spotted Lanternflies Using Energy Efficient WAN</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/SLF.png" alt="Spotted Lanternfly detection system" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            For my Master's thesis, I built an energy-efficient system for detecting Spotted Lanternflies (SLF), an invasive pest that is hard to monitor in remote spots such as tree branches.
-                            A quantized MobileNetV3 model trained on a dedicated SLF dataset runs on a Raspberry Pi with a LoRa module, achieving high accuracy and low latency on the device.
-                            Compared with WiFi and Bluetooth, the LoRa-based system covers a larger area while using significantly less power.
-                        </div>
-                    </div>
-                </article>
+<article class="project" id="pruning">
+    <h2>Weight Pruning</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/prunning.png" alt="Weight pruning illustration" loading="lazy"></figure>
+        <p>We investigated the effect of weight pruning in unsupervised learning setup. We also proposed a weight perturbation method. We showed that the weight pruning is very effective in unsupervised learning setup.</p>
+    </div>
+</article>
 
-                 <article class="project">
-                    <h3>Adaptive Real Time Object Detection using advance optical flow algorithm</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/traffic.jpg" alt="Traffic scene used for real-time object detection" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            We are developing a real-time object detection system that can adapt to changes in the environment. We are using optical flow to detect changes in the environment, and then using this information to adapt the object detection model to the new environment.
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project">
-                    <h3>Investigating Linear Neural Network’s Vulnerability</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/neural_networks_comparison.png" alt="Comparison of neural network architectures" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            In this research, the primary objective is to investigate the effect of elimination of non linear activation in the
-                            DNN in terms of robustness. We have shown that the linear neural network is vulnerable to adversarial attacks.
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project">
-                    <h3>Security Threat in Source Free Domain Adaptation</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/triggerless-backdoor-1.webp" alt="Triggerless backdoor attack illustration" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            We investigated the effect of a source adversary which may inject a hidden malicious behavior
-                            (Backdoor/Trojan) during source training and potentially transfer it to the target domain even after benign
-                            training by the victim (target do-main owner). We also built a defense method for the attack as well.
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project">
-                    <h3>Weight Pruning</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/prunning.png" alt="Weight pruning illustration" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            We investigated the effect of weight pruning in unsupervised learning setup. We also proposed a weight
-                            perturbation method. We showed that the weight pruning is very effective in unsupervised learning setup.
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project">
-                    <h3>Local features detection using 3D point cloud</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4 project-figure">
-                            <img src="/assets/img_papers/3D-point-cloud-of-the-face.png" alt="3D point cloud of a face" data-holder-rendered="true">
-                        </div>
-                        <div class="col-md-8 project-body">
-                            We built a pipeline to detect local features using 3D point cloud. The pipeline consists of Kmeans clustering
-                            algorithm to first segment the point cloud and then we used the Gaussian Mixture Model to get the local features.
-                            We then ran the pipeline on the 3D point cloud of the face and got the local features.
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </main>
-
-        <footer class="footer mt-auto py-3 bg-light border border-top" id="footer">
-            <script>
-                $(function() {
-                    $("#footer").load("/assets/html/footer.html");
-                });
-            </script>
-        </footer>
-        
-    </body>
-</html>
+<article class="project" id="point-cloud">
+    <h2>Local features detection using 3D point cloud</h2>
+    <div class="project-grid">
+        <figure class="project-figure"><img src="/assets/img_papers/3D-point-cloud-of-the-face.png" alt="3D point cloud of a face" loading="lazy"></figure>
+        <p>We built a pipeline to detect local features using 3D point cloud. The pipeline consists of Kmeans clustering algorithm to first segment the point cloud and then we used the Gaussian Mixture Model to get the local features. We then ran the pipeline on the 3D point cloud of the face and got the local features.</p>
+    </div>
+</article>
+</div>

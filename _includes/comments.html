@@ -6,23 +6,26 @@
 {%- assign c = site.comments -%}
 {%- if c.repo_id and c.repo_id != "" and c.category_id and c.category_id != "" and page.comments != false -%}
 <section class="post-comments" aria-labelledby="comments-title">
-    <h2 id="comments-title" class="post-comments-title">Discussion</h2>
-    <p class="post-comments-note">Thoughts, questions, or pushback? Leave a comment or a reaction below. Sign in with GitHub to post.</p>
-    <script src="https://giscus.app/client.js"
-        data-repo="{{ c.repo }}"
-        data-repo-id="{{ c.repo_id }}"
-        data-category="{{ c.category }}"
-        data-category-id="{{ c.category_id }}"
-        data-mapping="pathname"
-        data-strict="1"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="preferred_color_scheme"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
+    <h2 id="comments-title" class="post-comments-title">discussion</h2>
+    <p class="post-comments-note">thoughts, questions or pushback? leave a comment below (sign in with github).</p>
+    <div id="giscus-slot"></div>
+    <script>
+    (function () {
+        var t = document.documentElement.getAttribute('data-theme');
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        var attrs = {
+            repo: '{{ c.repo }}', 'repo-id': '{{ c.repo_id }}',
+            category: '{{ c.category }}', 'category-id': '{{ c.category_id }}',
+            mapping: 'pathname', strict: '1', 'reactions-enabled': '1', 'emit-metadata': '0',
+            'input-position': 'top', lang: 'en', loading: 'lazy',
+            theme: t === 'sunlight' ? 'light' : 'transparent_dark'
+        };
+        for (var k in attrs) s.setAttribute('data-' + k, attrs[k]);
+        document.getElementById('giscus-slot').appendChild(s);
+    })();
     </script>
     <noscript>Enable JavaScript to see and post comments.</noscript>
 </section>
