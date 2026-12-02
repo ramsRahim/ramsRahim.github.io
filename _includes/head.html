@@ -15,6 +15,7 @@
             (function () {
                 var t = 'moonlight';
                 try { t = localStorage.getItem('theme') || t; } catch (e) {}
+                if (['moonlight', 'galaxy', 'neural'].indexOf(t) === -1) t = 'moonlight';
                 document.documentElement.setAttribute('data-theme', t);
             })();
         </script>

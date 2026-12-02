@@ -9,11 +9,8 @@
             <a href="/blog/"{% if section == "blog" %} aria-current="page"{% endif %}>blog</a>
             <a href="/CV/"{% if section == "CV" %} aria-current="page"{% endif %}>cv</a>
         </div>
-        <div class="theme-picker">
-            <button class="theme-toggle" type="button" aria-label="choose theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
-                <span class="theme-icon" aria-hidden="true">🌙</span>
-            </button>
-            <ul class="theme-menu" id="theme-menu" role="menu" aria-label="themes" hidden></ul>
-        </div>
+        <button class="theme-toggle" type="button" aria-label="change theme">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
     </div>
 </nav>

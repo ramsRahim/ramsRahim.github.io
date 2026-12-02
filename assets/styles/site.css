@@ -1,7 +1,7 @@
 /* ==========================================================================
    rahim hossain — site styles
-   Dark night-sky look with four themes (moonlight default), a starfield,
-   one narrow column, lowercase UI, and ↳ feed lists.
+   Dark night-sky look with three themes (moonlight default, galaxy,
+   neural), a starfield, one column, lowercase UI, and ↳ feed lists.
    ========================================================================== */
 
 /* ---------- themes ---------- */
@@ -13,30 +13,6 @@
     --bg-gradient: radial-gradient(120% 80% at 50% 0%, #131a30 0%, #0b0e1a 60%);
     --star-opacity: 1;
     --code-bg: rgba(255, 255, 255, 0.04);
-}
-[data-theme="starlight"] {
-    --background: #1b1a33;
-    --foreground: #eee9f3;
-    --accent: #c9a6b8;
-    --bg-gradient: radial-gradient(120% 80% at 50% 0%, #2a2748 0%, #1b1a33 65%);
-    --star-opacity: 0.9;
-    --code-bg: rgba(255, 255, 255, 0.05);
-}
-[data-theme="twilight"] {
-    --background: #584671;
-    --foreground: #efe4dc;
-    --accent: #f0b48e;
-    --bg-gradient: linear-gradient(180deg, #3e3263 0%, #584671 45%, #7a5476 100%);
-    --star-opacity: 0.45;
-    --code-bg: rgba(0, 0, 0, 0.16);
-}
-[data-theme="sunlight"] {
-    --background: #ffffff;
-    --foreground: #111827;
-    --accent: #b45309;
-    --bg-gradient: #ffffff;
-    --star-opacity: 0;
-    --code-bg: rgba(17, 24, 39, 0.045);
 }
 /* Webb's First Deep Field behind a reading vignette. */
 [data-theme="galaxy"] {
@@ -263,27 +239,6 @@ p { margin: 0 0 1em; }
     to   { opacity: 1; transform: none; }
 }
 
-.theme-picker { position: relative; }
-.theme-menu {
-    position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 50;
-    min-width: 11rem; margin: 0; padding: 0.35rem; list-style: none;
-    border-radius: 0.8rem; border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--background) 94%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-}
-.theme-menu[hidden] { display: none; }
-.theme-menu button {
-    display: flex; align-items: center; gap: 0.6rem; width: 100%;
-    padding: 0.45rem 0.65rem; border: 0; border-radius: 0.5rem;
-    background: transparent; color: var(--foreground);
-    font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer;
-}
-.theme-menu button:hover, .theme-menu button:focus-visible { background: var(--surface-hover); outline: none; }
-.theme-menu button[aria-checked="true"] { color: var(--accent); }
-.theme-menu button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
-
 @media (max-width: 560px) {
     .site-nav { align-items: flex-start; }
     .site-name { font-size: 1.6rem; }
@@ -314,7 +269,6 @@ p { margin: 0 0 1em; }
     -webkit-mask-image: radial-gradient(70% 62% at 50% 46%, #000 0%, #000000d9 35%, #00000059 65%, #0000 100%);
             mask-image: radial-gradient(70% 62% at 50% 46%, #000 0%, #000000d9 35%, #00000059 65%, #0000 100%);
 }
-[data-theme="sunlight"] .hero-star { background: var(--accent); box-shadow: none; }
 .hero-star {
     position: absolute; border-radius: 9999px; background: #fff;
     animation: hero-star-twinkle var(--d, 3s) ease-in-out infinite alternate;
@@ -540,13 +494,9 @@ p { margin: 0 0 1em; }
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { color: var(--faint); font-style: italic; }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kc, .highlight .ow { color: var(--accent); }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .se, .highlight .si, .highlight .sx, .highlight .sr { color: #9ece9a; }
-[data-theme="sunlight"] .highlight .s, [data-theme="sunlight"] .highlight .s1, [data-theme="sunlight"] .highlight .s2 { color: #15803d; }
 .highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il { color: #e0af68; }
-[data-theme="sunlight"] .highlight .m, [data-theme="sunlight"] .highlight .mi, [data-theme="sunlight"] .highlight .mf { color: #a16207; }
 .highlight .nf, .highlight .fm, .highlight .nb, .highlight .bp { color: #c4a7e7; }
-[data-theme="sunlight"] .highlight .nf, [data-theme="sunlight"] .highlight .nb { color: #7c3aed; }
 .highlight .nc, .highlight .kt, .highlight .nn, .highlight .nd { color: #7dcfff; }
-[data-theme="sunlight"] .highlight .nc, [data-theme="sunlight"] .highlight .nn { color: #0369a1; }
 
 /* comments + prev/next */
 .post-comments { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
