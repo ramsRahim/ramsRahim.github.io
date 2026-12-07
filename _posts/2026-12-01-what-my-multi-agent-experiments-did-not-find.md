@@ -1,5 +1,6 @@
 ---
 title: "Batching Is Cheap, Waiting Is Not: What My Multi-Agent Experiments Did (and Didn't) Find"
+short_title: "Batching is cheap, waiting is not: multi-agent LLM workflows"  # shown on the home page
 description: "A few months of measuring multi-agent LLM workflows on one GPU: where the energy and latency actually go, why most of my optimizations didn't help, and what I'd look at next."
 tags: [multi-agent, llm-systems, negative-results]
 math: true

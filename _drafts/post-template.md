@@ -3,6 +3,7 @@
 # (e.g. _posts/2026-12-01-what-i-learned-at-ebay.md), edit, commit, push.
 # Files in _drafts/ are never published.
 title: "Your Post Title Here"
+short_title: "Short title"           # optional; shown in the home page's writing list
 description: "One-sentence summary. Shown under the title, on the blog list, and in link previews."
 tags: [research, multimodal]        # optional; becomes filter chips on /blog/
 image: /assets/img_papers/locar.png # optional cover image (also used for link previews)

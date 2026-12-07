@@ -41,24 +41,30 @@ description: Rahim Hossain, CS PhD candidate at Binghamton University (SUNY), wo
             <div class="feed-line"><span class="feed-label">PhD Candidate @</span><a href="https://www.binghamton.edu/computing/" target="_blank" rel="noopener">Binghamton University</a></div>
             <p>rtlab, advised by prof. <a href="//www.cs.binghamton.edu/~kang/" target="_blank" rel="noopener">kyoung-don kang</a>. multimodal retrieval with frozen vision-language models, ood detection, test-time adaptation and edge ai.</p>
         </li>
-        <li>
-            <div class="feed-line"><span class="feed-label">Profiling multi-agent LLM workflows</span><a href="/blog/2026/12/what-my-multi-agent-experiments-did-not-find/">Writeup</a></div>
-            <p>batching makes extra generation nearly free in energy; serial agent calls still cost 3–7× in p95 latency.</p>
-        </li>
     </ul>
 </section>
+
+{% if site.posts.size > 0 %}
+<section class="feed">
+    <h2><span class="spark" aria-hidden="true">✦</span> writing:</h2>
+    <ul>
+        {% for post in site.posts limit:4 %}
+        <li>
+            <div class="feed-line"><span class="feed-label">{{ post.date | date: "%b %Y" | downcase }}</span><a href="{{ post.url }}">{{ post.short_title | default: post.title }}</a></div>
+        </li>
+        {% endfor %}
+        {% if site.posts.size > 4 %}
+        <li>
+            <div class="feed-line"><a href="/blog/">all {{ site.posts.size }} posts</a></div>
+        </li>
+        {% endif %}
+    </ul>
+</section>
+{% endif %}
 
 <section class="feed">
     <h2><span class="spark" aria-hidden="true">✦</span> recently:</h2>
     <ul>
-        <li>
-            <div class="feed-line"><span class="feed-label">Camera change or scene change?</span><a href="/blog/2026/12/a-second-camera-did-not-tell-me-when-to-adapt/">Writeup</a></div>
-            <p>516 two-camera dexycb streams: a peer camera didn't tell my test-time adapter when to correct. even knowing exactly when the camera was corrupted didn't beat never adapting.</p>
-        </li>
-        <li>
-            <div class="feed-line"><span class="feed-label">Refining AI video drafts</span><a href="/blog/2026/12/refining-video-drafts-did-not-pay-off/">Writeup</a></div>
-            <p>96 wan 2.2 clips finished two ways and rated blind: seedvr2 refinement made them sharper but not more usable. a second seed beat refining.</p>
-        </li>
         <li>
             <div class="feed-line"><span class="feed-label">Applied Research Intern @</span><a href="https://www.ebayinc.com/" target="_blank" rel="noopener">eBay</a></div>
             <p>summer 2026. built locar, a training-free method for localized multimodal retrieval, and fine-tuned blip for fashion product search. our team won the intern vibe coding hackathon.</p>
@@ -99,19 +105,6 @@ description: Rahim Hossain, CS PhD candidate at Binghamton University (SUNY), wo
         </li>
     </ul>
 </section>
-
-{% if site.posts.size > 0 %}
-<section class="feed">
-    <h2><span class="spark" aria-hidden="true">✦</span> writing:</h2>
-    <ul>
-        {% for post in site.posts limit:3 %}
-        <li>
-            <div class="feed-line"><span class="feed-label">{{ post.date | date: "%b %Y" | downcase }}</span><a href="{{ post.url }}">{{ post.title }}</a></div>
-        </li>
-        {% endfor %}
-    </ul>
-</section>
-{% endif %}
 
 <section class="feed">
     <details class="news">

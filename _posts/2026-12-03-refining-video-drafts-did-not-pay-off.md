@@ -1,5 +1,6 @@
 ---
 title: "Refining AI Video Drafts Didn't Pay Off: 96 Clips, Two Finishes, One Blind Rater"
+short_title: "Refining AI video drafts didn't pay off"  # shown on the home page
 description: "I generated 96 short clips with Wan 2.2, finished every one two ways (plain upscale vs. SeedVR2 refinement), and rated them blind. Refinement made clips sharper but not more usable. What decides whether a seller gets a usable shot is the draft, and fixing a broken first frame was not enough on its own."
 tags: [video-generation, diffusion, negative-results]
 ---

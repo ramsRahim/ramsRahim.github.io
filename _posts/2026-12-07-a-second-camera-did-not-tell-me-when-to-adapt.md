@@ -1,5 +1,6 @@
 ---
 title: "Did the Camera Change, or the Scene? A Second Camera Didn't Tell Me When to Adapt"
+short_title: "A second camera didn't tell me when to adapt"  # shown on the home page
 description: "I tested whether a peer camera can tell a test-time adapter when to correct a shift (a camera fault) and when to leave it alone (a real change in the scene). On 516 DexYCB streams it couldn't, because the premise was wrong: knowing exactly when the camera was corrupted didn't help either."
 tags: [test-time-adaptation, ood-detection, multi-camera, negative-results]
 ---
